@@ -4,6 +4,13 @@ All notable changes to `qalainau/filament-warp-megamenu` are documented here.
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-11-30
+
+### Fixed
+
+- Under heavy load, “Clear recent” could empty the list on screen while the server kept it. It now says it couldn't confirm the change and shows what was saved.
+- Under heavy load, the icon picker could stay empty until the page was reloaded, and marking announcements as read or clicking in the menu editor could show an error in the browser console. Dragging in the editor now redraws the draft if the reply is missing or cancelled.
+
 ## [1.5.3] - 2026-11-28
 
 ### Fixed
