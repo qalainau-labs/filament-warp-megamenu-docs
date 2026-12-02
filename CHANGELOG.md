@@ -4,6 +4,15 @@ All notable changes to `qalainau/filament-warp-megamenu` are documented here.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-03
+
+### Added
+
+- **Searches that found nothing** (`->recordMissedSearches()`): the menu editor's *Show usage* lists the words people searched for in the last 30 days that found no page, with how often each was searched and how often a “not found” link was opened after it. Add them as keywords or add the missing page. Who searched is not saved; words that look like email addresses or long numbers are not saved at all.
+- **Tab bar on phones** (`->mobileTabBar()`): below 1024 px, a bar at the bottom of the screen with up to four pages (each person's ★ favorites, or the pages you list) and a *Menu* button that opens the drawer.
+
+Both are off by default; panels that don't turn them on look and work exactly as before (same HTML, same queries). The list of searches needs one new table: run `php artisan migrate` (until then, nothing is recorded and nothing breaks).
+
 ## [1.6.0] - 2026-12-01
 
 ### Added

@@ -456,6 +456,32 @@ When the box is empty, it shows the person's **recent searches** (the last five,
 
 Turn the whole search off with `->search(false)`.
 
+### Searches that found nothing
+
+When people search the menu for a word and nothing comes up, they were looking for something your menu doesn't offer under that name: a page with a different title, a missing keyword, or a page that isn't in the menu at all. Turn on `recordMissedSearches()` to collect those words:
+
+```php
+FilamentWarpMegaMenuPlugin::make()
+    ->recordMissedSearches()   // off by default
+    ->editable()
+```
+
+Then open the menu editor, pick a group tab, and press **Show usage (30 days)**. Under *Searches that found nothing (30 days)* you see each word with how many times it was searched, and how often someone then opened one of your [`notFoundLinks()`](#search) (for example *Ask support*). Fix it by adding the word to the keywords of the page people meant, or by adding that page to the menu.
+
+| Argument | |
+|---|---|
+| `bool\|Closure $condition = true` | `false` (the default) records nothing. A closure is evaluated on each request, e.g. `fn (): bool => auth()->user()->is_admin` to record only some people's searches. |
+
+What is counted and kept:
+
+- A word is counted once the search has shown nothing for about 1.5 seconds, so half-typed words that later find a page are not counted. Opening a “not found” link counts at once.
+- Each person counts once per word per day, and at most 30 words a day.
+- Only the word, the day and the two counts are saved, per panel and tenant. **Who searched is not saved.** Words with `@` (they look like email addresses) or with six or more digits in a row (phone or record numbers) are not saved at all. Words are lower-cased and cut at 100 characters.
+- Rows older than 90 days are removed.
+
+> [!NOTE]
+> This needs a new table. Run `php artisan migrate` after updating; until you do, nothing is recorded and nothing breaks. The search must be on (`search()`, the default).
+
 ### Opening a record by its number
 
 People often know the number: *#1042*, *INV-2026-0042*. With a record lookup they type it and press <kbd>Enter</kbd>:
@@ -658,6 +684,34 @@ FilamentWarpMegaMenuPlugin::make()->sidebarFlyout(groupsOnly: false)
 ## Phones
 
 Below 1024 px, Filament's sidebar button is replaced by a menu button that opens a full-screen drawer: the search, favorites, and each group as a section you open and close (the group of the current page is open). Turn it off with `->mobileDrawer(false)` to keep Filament's sidebar.
+
+### Tab bar
+
+On a phone, the pages people use all day are two taps away (open the drawer, find the page). `mobileTabBar()` adds a bar at the bottom of the screen with up to four pages and a **Menu** button that opens the drawer, so the most used pages are one thumb tap away:
+
+```php
+FilamentWarpMegaMenuPlugin::make()
+    ->mobileTabBar()   // each person's first four ★ favorites
+
+// or the same pages for everyone, in this order:
+FilamentWarpMegaMenuPlugin::make()
+    ->mobileTabBar([OrderResource::class, CustomerResource::class, Dashboard::class])
+```
+
+| Argument | |
+|---|---|
+| `true` | The person's ★ favorites, top four in their own order. The bar changes as soon as they star or unstar a page. With fewer than four favorites, the first pages of the menu fill the empty places. |
+| `array` | Resource or page classes (or an item's `->key()`, see [Items](#items)) in the order you want. Only the first four are used. |
+| `false` | No bar (the default). |
+| `Closure` | Returns one of the above, e.g. different pages per role. |
+
+Notes:
+
+- The bar shows only below 1024 px. On wider screens nothing changes.
+- It needs the drawer (`mobileDrawer()`, on by default), because its **Menu** button opens it. With `mobileDrawer(false)` there is no bar.
+- It needs Filament's top bar. In a panel with `->topbar(false)` the menu sits inside the sidebar, which Filament hides on phones, so there is no bar.
+- Pages the person can't open, locked items, actions and items without a URL are left out (a page you listed is skipped, not shown greyed out).
+- The page you are on is highlighted. The page keeps room at the bottom so the bar never covers the last row of a table.
 
 ## Letting people change the menu
 
@@ -935,6 +989,7 @@ FilamentView::registerRenderHook(
 | `groupShortcuts()` | on | `g 1`–`g 9` open the groups ([Keys that open the panels](#keys-that-open-the-panels)) |
 | `launcher(true, 'Menu')`, `launcherCard()` | on | [The launcher](#the-launcher) |
 | `launcherPosition('end')` | `start` | The launcher button at the right end of the bar ([The launcher](#the-launcher)) |
+| `recordMissedSearches()` | off | [Searches that found nothing](#searches-that-found-nothing) |
 | `search()`, `globalSearch()`, `notFoundLinks()` | on | [Search](#search) |
 | `recordLookups([...])` | | [Opening a record by its number](#opening-a-record-by-its-number) |
 | `favorites()`, `recentPages(6)`, `recentRecords(6)`, `recordVisits()` | on | [Favorites and recently opened](#favorites-and-recently-opened) |
@@ -944,6 +999,7 @@ FilamentView::registerRenderHook(
 | `createLinks()` | on | **+** next to resources |
 | `topbar()` | the panel's `topNavigation()` | Groups in the bar |
 | `sidebarFlyout(groupsOnly: true)` | off | [Sidebar flyout](#sidebar-flyout) |
+| `mobileTabBar()` | off | [Tab bar](#tab-bar) |
 | `mobileDrawer()` | on | [Phones](#phones) |
 | `overflowMenu()` | on | *More* button |
 | `userCustomization()` | on | [Choosing groups](#choosing-groups) |
