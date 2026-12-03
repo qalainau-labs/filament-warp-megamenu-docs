@@ -4,6 +4,12 @@ All notable changes to `qalainau/filament-warp-megamenu` are documented here.
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-03
+
+### Changed
+
+- `onboarding()`: on touch screens, the bubble about groups says to tap a group (it said to rest the mouse on it or click it). New text `js_tour.tour_groups_touch` in all ten languages; it is only sent to the page when `onboarding()` is on.
+
 ## [1.7.0] - 2026-12-03
 
 ### Added

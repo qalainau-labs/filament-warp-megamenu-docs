@@ -568,7 +568,7 @@ Pages of other Warp plugins have the same `canAccessUsing()`/`canWriteUsing()`, 
 ->onboarding()
 ```
 
-The first time someone opens a page, three small bubbles show how the menu works: the *Menu* button, the shortcut to search (<kbd>g</kbd> <kbd>m</kbd>), and the groups with the ★. It is shown once per person and browser; add `?tour` to a page's address to show it again.
+The first time someone opens a page, three small bubbles show how the menu works: the *Menu* button, the shortcut to search (<kbd>g</kbd> <kbd>m</kbd>), and the groups with the ★. On a touch screen the last bubble says to tap a group instead of resting the mouse on it. It is shown once per person and browser; add `?tour` to a page's address to show it again.
 
 ## Opening and closing
 
