@@ -4,6 +4,13 @@ All notable changes to `qalainau/filament-warp-megamenu` are documented here.
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-04
+
+### Fixed
+
+- `onboarding()` on phones: the bubbles pointed into the closed side menu (one bubble, *1 / 1*, with its arrow on nothing). When the *Menu* button and the groups are inside ☰, the tour now shows two bubbles under ☰: one says to tap ☰ to open the menu, the other to tap a group in it. New texts `js_tour.tour_menu_drawer` and `js_tour.tour_groups_drawer` in all ten languages; they are only sent to the page when `onboarding()` is on. Wide screens keep the three bubbles.
+- *Recently opened records*: the second line (the kind of record, such as “Order”) stayed in the language the record was opened in. It now follows the current language. Records whose resource no longer exists keep the saved name.
+
 ## [1.7.1] - 2026-12-03
 
 ### Changed
