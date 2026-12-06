@@ -2,6 +2,13 @@
 
 All notable changes to `qalainau/filament-warp-megamenu` are documented here.
 
+## [1.8.1] - 2026-12-07
+
+### Fixed
+
+- With the launcher or a group menu open, adding or removing one of *My links* (or anything else that redraws the menu) moved the open panel off the right edge of the screen, so its buttons could not be reached. The panel now keeps its place after every redraw.
+- `php artisan warp:doctor` no longer repeats a table's "rows without a tenant" line once for every database on the same MySQL or PostgreSQL server that has a table with the same name (Laravel 12 and later). It now counts only the database the app uses, so the numbers are right too.
+
 ## [1.8.0] - 2026-12-06
 
 ### Added
