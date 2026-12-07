@@ -2,6 +2,19 @@
 
 All notable changes to `qalainau/filament-warp-megamenu` are documented here.
 
+## [Unreleased]
+
+## [1.9.0] - 2026-12-07
+
+### Added
+
+- `php artisan warp:doctor --database=<connection>` checks the migrations and the rows without a tenant on that database connection instead of the default one, for apps that keep the Warp tables on another connection.
+
+### Fixed
+
+- Menu items that you link with a URL lost their “current page” highlight (and the highlight of their group) after any redraw of the menu, such as adding one of *My links*. They now stay highlighted on their page.
+- The menu for public pages (`<x-warp-megamenu::menu>` and `<x-warp-megamenu::button>`) placed inside a Livewire component could set itself up twice after a redraw and a `wire:navigate` visit, so one click opened and closed a panel at once. It now sets itself up only once.
+
 ## [1.8.1] - 2026-12-07
 
 ### Fixed
